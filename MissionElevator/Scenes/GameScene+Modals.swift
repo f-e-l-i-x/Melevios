@@ -56,8 +56,8 @@ final class DrinkModal: ModalNode {
 
     private func redraw() {
         clearDynamic()
-        label("THE BARKEEPER ASKS:", color: "7", y: 40, x: 0)
-        label("'WHAT WILL IT BE?'", color: "7", y: 26, x: 0)
+        label("THE BARKEEPER ASKS:", color: "7", x: 0, y: 40)
+        label("'WHAT WILL IT BE?'", color: "7", x: 0, y: 26)
         for (i, o) in options.enumerated() {
             let x = CGFloat(i - 1) * 90
             label(i == sel ? "▶\(o)◀" : o, color: i == sel ? "1" : "C", x: x, y: -6)

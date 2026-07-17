@@ -163,7 +163,9 @@ enum HotelGenerator {
                 let low = shafts.isEmpty ? firstFloor
                     : Int.random(in: max(firstFloor, reach - 2)...reach, using: &rng)
                 let span = Int.random(in: 2...4, using: &rng)
-                let high = min(lastFloor, low + span)
+                // every shaft must extend the reachable range or the top
+                // floor (emergency door / bomb) could become unreachable
+                let high = min(lastFloor, max(reach + 1, low + span))
                 shafts.append(Shaft(x: x, lowFloor: low, highFloor: high))
                 reach = max(reach, high)
             }

@@ -94,8 +94,8 @@ extension GameScene {
                     setAgentTexture(a, Sprites.agentStab, "aStab")
                     Sound.shared.play(.stab)
                     killPlayer(inElevator: false, reason: "STABBED!")
-                    keep.append(a)
-                    continue
+                    // killPlayer cleared the agents array — don't overwrite it below
+                    return
                 }
             case .aim:
                 if a.t <= 0 {
@@ -196,9 +196,10 @@ extension GameScene {
                 let fy = playerFeetWorldY()
                 let h: CGFloat = ducking ? 22 : 38
                 if abs(b.x - px) < 10 && b.y >= fy && b.y <= fy + h {
-                    bullets[i].dead = true
                     let between = ridingCar != nil && !(ridingCar!.aligned(atRow: ridingCar!.nearestRow))
                     killPlayer(inElevator: between, reason: "YOU WERE HIT!")
+                    // killPlayer cleared the bullets array — the loop range is stale
+                    return
                 }
             }
         }
